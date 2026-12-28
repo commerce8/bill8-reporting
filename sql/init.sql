@@ -33,7 +33,7 @@ CREATE TABLE IF NOT EXISTS reporting.report_runs (
 );
 CREATE INDEX IF NOT EXISTS idx_reporting_report_runs_env ON reporting.report_runs (env_id);
 
--- ── Report schedules (RPT-3): a Cron schedule per (type, period) ────
+-- ── Report schedules a Cron schedule per (type, period) ────
 CREATE TABLE IF NOT EXISTS reporting.report_schedules (
     id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     env_id          UUID NOT NULL,

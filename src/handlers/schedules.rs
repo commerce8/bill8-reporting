@@ -3,10 +3,10 @@
 // SPDX-FileCopyrightText: Copyright Contributors to the Bill8:Reporting
 // SPDX-License-Identifier: Apache-2.0
 
-//! Report-schedule handlers (RPT-3): a Cron schedule per
+//! Report-schedule handlers a Cron schedule per
 //! (report type, period) → the proxy-back run. A schedule produces at
 //! most one run per period - the run handler's
-//! `(env, type, period_start, period_end)` uniqueness (RPT-2) makes
+//! `(env, type, period_start, period_end)` uniqueness makes
 //! two Cron fires in one window produce exactly one run (reporting
 //! DESIGN.md §2/§4).
 
@@ -273,7 +273,7 @@ pub async fn delete_report_schedule(
 
 /// `POST /v1/internal/report-schedules/run` - the Cron proxy-back
 /// tick. Creates one run per enabled schedule for the current period;
-/// the run's (env, type, period) uniqueness (RPT-2) makes two ticks in
+/// the run's (env, type, period) uniqueness makes two ticks in
 /// one window produce exactly one run.
 #[utoipa::path(
     post,

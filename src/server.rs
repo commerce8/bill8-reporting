@@ -90,7 +90,7 @@ pub fn routes(router: axum::Router<handlers::AppState>) -> axum::Router<handlers
             get(handlers::list_report_runs).post(handlers::create_report_run),
         )
         .route("/v1/report-runs/{id}", get(handlers::get_report_run))
-        // Report schedules (RPT-3): per-(type, period) Cron schedules.
+        // Report schedules per-(type, period) Cron schedules.
         .route(
             "/v1/report-schedules",
             get(handlers::list_report_schedules).post(handlers::create_report_schedule),
